@@ -95,6 +95,7 @@ describe('Interactive portfolio desktop', () => {
   });
 
   afterEach(() => {
+    document.cookie = 'drp-os.bienvenida.v1=; Max-Age=0; Path=/';
     localStorage.clear();
     vi.useRealTimers();
   });
@@ -126,6 +127,21 @@ describe('Interactive portfolio desktop', () => {
     montaje.detectChanges();
 
     expect(element(montaje).querySelector('[aria-label="Bienvenido"]')).toBeTruthy();
+  });
+
+  it('solo abre Bienvenido en la primera visita y al borrar la cookie', () => {
+    const primera = renderPortfolio();
+    expect(element(primera).querySelector('app-welcome')).toBeTruthy();
+    click(element(primera).querySelector('[aria-label="Cerrar Bienvenido"]'));
+    primera.destroy();
+
+    const segunda = renderPortfolio();
+    expect(element(segunda).querySelector('app-welcome')).toBeNull();
+    segunda.destroy();
+
+    document.cookie = 'drp-os.bienvenida.v1=; Max-Age=0; Path=/';
+    const nueva = renderPortfolio();
+    expect(element(nueva).querySelector('app-welcome')).toBeTruthy();
   });
 
   it('opens Welcome with the essential profile and no Tech Stack desktop application', () => {
@@ -792,7 +808,7 @@ describe('Interactive portfolio desktop', () => {
     expect(localStorage.getItem('drp-os.file-system.v1')).toBeNull();
     expect(element(montaje).querySelector('[aria-label="Abrir Formación.txt"]')).toBeTruthy();
     expect(element(montaje).querySelector('.restart-screen')).toBeNull();
-    expect(element(montaje).querySelector('[aria-label="Bienvenido"]')).toBeTruthy();
+    expect(element(montaje).querySelector('[aria-label="Bienvenido"]')).toBeNull();
     montaje.destroy();
     vi.useRealTimers();
   });

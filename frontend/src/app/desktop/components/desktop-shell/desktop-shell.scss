@@ -4,6 +4,12 @@
   min-height: 520px;
 }
 
+@media (max-width: 640px), (pointer: coarse) {
+  :host {
+    min-height: 0;
+  }
+}
+
 .drp-os {
   position: relative;
   display: grid;

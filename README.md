@@ -204,7 +204,11 @@ Los documentos `.txt` creados desde el menú contextual guardan su nombre y cont
 
 Los Notepad de formación, experiencia y documentos creados incluyen `Archivo → Descargar...`, que exporta el texto visible —también si fue editado— con su nombre actual. Los PNG guardados desde Paint ofrecen la misma acción desde su visor. Las descargas son explícitas y no alteran la copia virtual conservada en el navegador.
 
-Al reiniciar el escritorio se cierran todas las ventanas, se eliminan las ediciones temporales, se vacían las ubicaciones personalizadas de carpetas y Papelera, se restauran las posiciones originales y vuelve a abrirse Welcome. El idioma elegido se conserva como preferencia del sistema.
+Al reiniciar el escritorio se cierran todas las ventanas, se eliminan las ediciones temporales, se vacían las ubicaciones personalizadas de carpetas y Papelera y se restauran las posiciones originales. Se conservan el idioma y la preferencia de bienvenida.
+
+**Bienvenido** se abre automáticamente en la primera visita del navegador. La cookie de preferencia `drp-os.bienvenida.v1` contiene únicamente el valor `1`. Se comparte entre el dominio principal y `www` y se renueva en cada visita durante 400 días. Al borrar la cookie o iniciar una nueva sesión privada, la bienvenida vuelve a aparecer.
+
+En móvil, maximizar una ventana ocupa todo el espacio hasta la barra de tareas. Al restaurarla se recuperan los márgenes del escritorio.
 
 ### Terminal virtual
 

@@ -281,11 +281,30 @@ export class Escritorio implements OnInit, AfterViewInit {
     const hasAdminActivation = new URLSearchParams(
       (globalThis.location?.hash ?? '').replace(/^#/u, ''),
     ).has('message-board-admin');
+    if (!hasAdminActivation && !this.primeraVisita()) return;
+
     const initialApplication = MAPA_APLICACIONES.get(
       hasAdminActivation ? 'message-board' : 'welcome',
     );
     if (initialApplication) {
       this.windowManager.abrir(initialApplication, this.bounds());
+    }
+  }
+
+  private primeraVisita(): boolean {
+    const marca = 'drp-os.bienvenida.v1=1';
+    try {
+      const vista = document.cookie.split(';').some((cookie) => cookie.trim() === marca);
+      const { hostname, protocol } = globalThis.location;
+      const dominio = ['danielramonperez.com', 'www.danielramonperez.com'].includes(hostname)
+        ? '; Domain=danielramonperez.com'
+        : '';
+      const segura = protocol === 'https:' ? '; Secure' : '';
+      // Renovar la preferencia en cada visita, sin identificar al visitante.
+      document.cookie = `${marca}; Max-Age=34560000; Path=/; SameSite=Lax${dominio}${segura}`;
+      return !vista;
+    } catch {
+      return true;
     }
   }
 
@@ -708,10 +727,6 @@ export class Escritorio implements OnInit, AfterViewInit {
     this.noticeDialog.set(null);
     this.selectedIconIds.set(new Set());
     this.selectionAnchorId = null;
-    const welcome = MAPA_APLICACIONES.get('welcome');
-    if (welcome) {
-      this.windowManager.abrir(welcome, this.bounds());
-    }
     this.restartPhase.set('idle');
   }
 

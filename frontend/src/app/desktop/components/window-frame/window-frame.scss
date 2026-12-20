@@ -164,12 +164,16 @@
 }
 
 .window-frame--mobile {
-  inset: 6px 6px 8px !important;
-  width: auto !important;
-  height: auto !important;
+  inset: 6px 6px 8px;
   min-width: 0;
   min-height: 0;
   box-shadow: none;
+}
+
+.window-frame--mobile.window-frame--maximized {
+  inset: 0;
+  padding: 0;
+  border: 0;
 }
 
 .window-frame--mobile .window-frame__titlebar {
