@@ -8,6 +8,19 @@ describe('DesktopFileSystemService', () => {
   beforeEach(() => localStorage.clear());
   afterEach(() => localStorage.clear());
 
+  it('solo muestra IMMORTALS con acceso vigente, incluso si se mueve a otra carpeta', () => {
+    const servicio = TestBed.runInInjectionContext(() => new SistemaArchivosEscritorio());
+    expect(servicio.desktopIds()).not.toContain('immortals');
+    servicio.accesoImmortals.set(true);
+    expect(servicio.desktopIds()).toContain('immortals');
+    servicio.move(['immortals'], 'work-experience');
+    expect(servicio.workExperienceIds()).toContain('immortals');
+    servicio.accesoImmortals.set(false);
+    expect(servicio.workExperienceIds()).not.toContain('immortals');
+    const restaurado = TestBed.runInInjectionContext(() => new SistemaArchivosEscritorio());
+    expect(restaurado.workExperienceIds()).not.toContain('immortals');
+  });
+
   it('moves desktop entries into folders and persists their location', () => {
     const servicio = TestBed.runInInjectionContext(() => new SistemaArchivosEscritorio());
 

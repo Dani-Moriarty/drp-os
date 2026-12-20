@@ -503,11 +503,18 @@ button {
   }
 
   .drp-explorer__menubar {
-    overflow-x: auto;
+    padding-inline: 3px;
+    flex-wrap: wrap;
   }
 
   .drp-explorer__menu > button {
-    padding: 0 8px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .drp-explorer__menu:nth-child(n + 4) .drp-explorer__dropdown {
+    right: 0;
+    left: auto;
   }
 
   .drp-explorer__address label {

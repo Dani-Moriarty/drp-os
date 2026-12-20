@@ -14,6 +14,7 @@ export type IdAplicacion =
   | 'message-board'
   | 'task-manager'
   | 'drp-explorer'
+  | 'immortals'
   | 'music-folder'
   | 'audio-player'
   | 'photo-album'
@@ -39,11 +40,13 @@ export type TipoAplicacion =
   | 'message-board'
   | 'task-manager'
   | 'browser'
+  | 'immortals'
   | 'audio-player'
   | 'image-viewer'
   | 'message-box';
 
 export type NombreIcono =
+  | 'immortals'
   | 'task-manager'
   | 'browser'
   | 'computer'

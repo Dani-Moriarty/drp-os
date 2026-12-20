@@ -1,7 +1,7 @@
 @if (open()) {
   <nav class="start-menu" [attr.aria-label]="i18n.t('startMenu.label')">
     <div class="start-menu__items" role="menu">
-      @for (application of applications; track application.id) {
+      @for (application of applications(); track application.id) {
         <button type="button" role="menuitem" (click)="launched.emit(application)">
           <app-pixel-icon [name]="application.icon" size="small" />
           <span>{{ i18n.applicationLabel(application.id) }}</span>

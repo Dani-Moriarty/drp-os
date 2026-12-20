@@ -32,6 +32,9 @@
       @if (activeMenu() === 'favorites') {
         <div class="drp-explorer__dropdown">
           <button type="button" (click)="navigate(portfolioUrl())">Portfolio</button>
+          @if (accesoImmortals()) {
+            <button type="button" (click)="navigate('www.immortals.com')">Obsidian</button>
+          }
           <button type="button" (click)="openExternalShortcut(sourceCodeUrl())">GitHub</button>
           <button type="button" (click)="openExternalShortcut(linkedInUrl())">LinkedIn</button>
         </div>
@@ -90,6 +93,11 @@
             <button type="button" (click)="openExternalShortcut(linkedInUrl())">
               <img src="/assets/desktop-icons/linkedin.png" alt=""><strong>LinkedIn</strong><small>linkedin.com</small>
             </button>
+            @if (accesoImmortals()) {
+              <button type="button" (click)="navigate('www.immortals.com')">
+                <img src="/assets/desktop-icons/obsidian.png" alt=""><strong>Obsidian</strong><small>www.immortals.com</small>
+              </button>
+            }
           </div>
         </section>
       }

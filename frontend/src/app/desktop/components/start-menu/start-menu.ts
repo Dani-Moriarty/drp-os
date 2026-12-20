@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 import { Localizacion } from '../../../core/services/localization.service';
 import { APLICACIONES_CON_ICONO } from '../../config/desktop-applications';
 import { AplicacionEscritorio } from '../../models/desktop.models';
@@ -17,5 +17,8 @@ export class MenuInicio {
   readonly launched = output<AplicacionEscritorio>();
   readonly restartRequested = output<void>();
 
-  readonly applications = APLICACIONES_CON_ICONO;
+  readonly accesoImmortals = input(false);
+  readonly applications = computed(() =>
+    APLICACIONES_CON_ICONO.filter((app) => app.id !== 'immortals' || this.accesoImmortals()),
+  );
 }

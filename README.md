@@ -155,6 +155,14 @@ El interceptor registra comunicaciones reales de Message Board, Contratar y Term
 
 El monitor se vacía con **Reiniciar equipo**, no persiste ni transmite telemetría y respeta movimiento reducido. Los iconos del monitor reutilizan las imágenes de referencia mediante recortes de viewport SVG. El cambio de nombre a **DRP OS** migra las claves antiguas al leerlas, conservando posiciones, archivos, idioma y nombre del visitante.
 
+### IMMORTALS
+
+El icono **Obsidian** aparece en el escritorio y en Inicio cuando el servidor confirma la vinculación del navegador. Abre la wiki **IMMORTALS** en una ventana propia de DRP OS. Un toque en móvil o un doble clic en escritorio abre el lector. Minimizar conserva la nota y las pestañas. El alias virtual `www.immortals.com` y los favoritos de DRP Explorer abren la misma ventana para navegadores vinculados.
+
+La wiki se genera con Quartz en el proyecto independiente Immortals Web. El Worker comprueba la sesión antes de entregar cada documento, índice o imagen. La vinculación se realiza con un enlace de un solo uso o un QR. El candado retira la autorización de ese navegador. Angular consulta `/immortals/session` y solo muestra el acceso si recibe 204 y la cabecera de sesión activa. Publicar Angular por sí solo mantiene el acceso oculto. Las notas, las imágenes de la wiki, los índices y las credenciales se mantienen fuera de este repositorio y de Pages.
+
+Para probar la integración, compila el frontend con `pnpm build` y sigue la guía de vista previa de Immortals Web. El servidor local reúne DRP OS y las rutas protegidas en el mismo origen. La API de Spring Boot no participa en la autenticación de la wiki.
+
 ### DRP Explorer
 
 **DRP Explorer** es un navegador retro integrado en el registro, Window Manager, Start, taskbar y Administrador de tareas. Mantiene en memoria la dirección actual y el historial Atrás/Adelante, ofrece Inicio y Actualizar, y registra aperturas y navegaciones como actividad local real de DRP OS. La sesión se elimina con **Reiniciar equipo**.

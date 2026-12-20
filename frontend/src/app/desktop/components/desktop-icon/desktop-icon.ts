@@ -53,6 +53,10 @@ export class IconoEscritorio {
     if (Date.now() - this.lastDragAt < 350) {
       return;
     }
+    if (this.mobile() && this.entry().id === 'immortals') {
+      this.activate(evento);
+      return;
+    }
     this.selectedChange.emit({
       id: this.entry().id,
       additive: evento.ctrlKey || evento.metaKey,

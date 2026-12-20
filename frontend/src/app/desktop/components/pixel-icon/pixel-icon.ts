@@ -3,6 +3,7 @@ import { NombreIcono } from '../../models/desktop.models';
 
 const IMAGENES_ICONOS: Partial<Record<NombreIcono, string>> = {
   browser: '/assets/desktop-icons/drp-explorer.png',
+  immortals: '/assets/desktop-icons/obsidian.png',
   computer: '/assets/desktop-icons/about-me.png',
   folder: '/assets/desktop-icons/work-experience.png',
   linkedin: '/assets/desktop-icons/linkedin.png',

@@ -42,8 +42,9 @@
       ></div>
     }
 
-    @for (windowState of windowManager.ventanasVisibles(); track windowState.id) {
+    @for (windowState of ventanasMontadas(); track windowState.id) {
       <app-window-frame
+        [style.display]="windowState.minimized ? 'none' : null"
         [state]="windowState"
         [active]="windowManager.idVentanaActiva() === windowState.id"
         [bounds]="bounds()"
@@ -139,8 +140,16 @@
           @case ('task-manager') {
             <app-task-manager />
           }
+          @case ('immortals') {
+            <app-immortals
+              (enfocar)="windowManager.enfocar(windowState.id)"
+              (bloqueada)="actualizarAcceso(false)"
+            />
+          }
           @case ('drp-explorer') {
             <app-drp-explorer
+              [accesoImmortals]="fileSystem.accesoImmortals()"
+              (abrirImmortals)="launch('immortals')"
               [portfolio]="portfolio()"
               (closeRequested)="closeWindow(windowState.id)"
             />
@@ -195,6 +204,7 @@
   </section>
 
   <app-start-menu
+    [accesoImmortals]="fileSystem.accesoImmortals()"
     [open]="startMenuOpen()"
     (launched)="launch($event)"
     (restartRequested)="restartComputer()"

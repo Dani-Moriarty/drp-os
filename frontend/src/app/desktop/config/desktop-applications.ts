@@ -188,6 +188,17 @@ export const APLICACIONES_ESCRITORIO: readonly AplicacionEscritorio[] = [
     windowConfig: { width: 560, height: 360 },
   },
   {
+    id: 'immortals',
+    label: 'Obsidian',
+    title: 'IMMORTALS',
+    type: 'immortals',
+    icon: 'immortals',
+    showOnDesktop: true,
+    defaultPosition: { x: 1770, y: 836 },
+    defaultHorizontalAnchor: 'right',
+    windowConfig: { width: 1240, height: 840 },
+  },
+  {
     id: 'welcome',
     label: 'Welcome',
     title: 'Bienvenido',

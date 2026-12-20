@@ -143,10 +143,6 @@
   min-width: 88px;
 }
 
-.desktop-workspace--mobile {
-  overflow-y: auto;
-}
-
 .restart-screen {
   position: absolute;
   inset: 0;
@@ -241,10 +237,10 @@
   to { opacity: 1; transform: scale(1); }
 }
 
+/* Al abrir un icono del final de la lista, la ventana sigue dentro de la pantalla. */
 .desktop-workspace--mobile .desktop-workspace__icons {
-  position: relative;
   display: grid;
-  min-height: 100%;
+  overflow-y: auto;
   padding: 14px 8px 90px;
   align-content: start;
   grid-template-columns: repeat(3, minmax(0, 1fr));

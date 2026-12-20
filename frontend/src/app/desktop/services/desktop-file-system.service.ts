@@ -120,6 +120,7 @@ export class SistemaArchivosEscritorio {
     Partial<Record<IdEntradaEscritorio, IdContenedor>>
   >(this.storedState.recycleOrigins);
 
+  readonly accesoImmortals = signal(false);
   readonly desktopIds = computed(() => this.idsIn('desktop'));
   readonly workExperienceIds = computed(() => this.idsIn('work-experience'));
   readonly recycledIds = computed(() => this.idsIn('recycle-bin'));
@@ -158,7 +159,8 @@ export class SistemaArchivosEscritorio {
   idsIn(contenedor: IdContenedor): IdEntradaEscritorio[] {
     const ubicaciones = this.locations();
     const applications = APLICACIONES_CON_ICONO.filter(
-      (aplicacion) => ubicaciones[aplicacion.id] === contenedor,
+      (aplicacion) => ubicaciones[aplicacion.id] === contenedor &&
+        (aplicacion.id !== 'immortals' || this.accesoImmortals()),
     ).map((aplicacion) => aplicacion.id);
     const experiences = this.registeredExperienceIds.filter((id) => ubicaciones[id] === contenedor);
     const audioFiles = IDS_ARCHIVOS_AUDIO.filter((id) => ubicaciones[id] === contenedor);

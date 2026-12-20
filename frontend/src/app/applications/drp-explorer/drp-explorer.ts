@@ -27,6 +27,8 @@ type MenuExplorador = 'file' | 'edit' | 'view' | 'favorites' | 'tools' | 'help';
 })
 export class DrpExplorer {
   readonly portfolio = input.required<DatosPortfolio>();
+  readonly accesoImmortals = input(false);
+  readonly abrirImmortals = output<void>();
   readonly closeRequested = output<void>();
 
   readonly i18n = inject(Localizacion);
@@ -80,7 +82,12 @@ export class DrpExplorer {
   }
 
   navigate(url: string): void {
-    this.session.navigate(url);
+    if (this.session.navigate(url) === 'immortals') {
+      this.closeMenu();
+      this.address.set(this.session.current().address);
+      if (this.accesoImmortals()) this.abrirImmortals.emit();
+      return;
+    }
     this.afterNavigation();
   }
 

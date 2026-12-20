@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
 
-export type TipoPaginaExplorador = 'home' | 'web' | 'youtube' | 'compatibility' | 'error';
+export type TipoPaginaExplorador = 'home' | 'web' | 'youtube' | 'compatibility' | 'error' | 'immortals';
 
 export interface PaginaExplorador {
   id: number;
@@ -26,8 +26,10 @@ export class SesionExplorador {
   readonly canGoBack = computed(() => this.indexState() > 0);
   readonly canGoForward = computed(() => this.indexState() < this.historyState().length - 1);
 
-  navigate(valor: string): void {
-    this.push(this.pageFor(valor));
+  navigate(valor: string): 'immortals' | void {
+    const pagina = this.pageFor(valor);
+    if (pagina.kind === 'immortals') return 'immortals';
+    this.push(pagina);
   }
 
   search(consulta: string): void {
@@ -91,6 +93,11 @@ export class SesionExplorador {
 
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password) {
       return this.errorPage(valor, 'invalid-address');
+    }
+
+    // El alias siempre es interno. Ninguna parte de la entrada se propaga al iframe.
+    if (['www.immortals.com', 'immortals.com'].includes(url.hostname.toLowerCase())) {
+      return this.newPage({ kind: 'immortals', address: 'www.immortals.com' });
     }
 
     const normalizado = url.toString();

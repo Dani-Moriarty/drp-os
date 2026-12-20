@@ -17,6 +17,7 @@ import { ServicioReproductor } from '../../../applications/audio-player/audio-pl
 import { IDS_ARCHIVOS_AUDIO, MAPA_PISTAS, esIdArchivoAudio } from '../../../applications/audio-player/audio-catalog';
 import { BlocFormacion } from '../../../applications/education-notepad/education-notepad';
 import { DrpExplorer } from '../../../applications/drp-explorer/drp-explorer';
+import { LectorImmortals } from '../../../applications/immortals/immortals';
 import { SesionExplorador } from '../../../applications/drp-explorer/drp-explorer-session.service';
 import { BlocExperiencia } from '../../../applications/experience-notepad/experience-notepad';
 import { ExploradorCarpetas } from '../../../applications/folder-explorer/folder-explorer';
@@ -91,6 +92,7 @@ import { MarcoVentana } from '../window-frame/window-frame';
     MenuContextual,
     IconoEscritorio,
     DrpExplorer,
+    LectorImmortals,
     BlocFormacion,
     BlocExperiencia,
     ExploradorCarpetas,
@@ -201,7 +203,27 @@ export class Escritorio implements OnInit, AfterViewInit {
     pointerId: number;
   } | null = null;
 
+  // Mantener la nota, la posición de lectura y las pestañas al minimizar.
+  readonly ventanasMontadas = computed(() =>
+    this.windowManager.ventanas().filter((v) => !v.minimized || v.applicationId === 'immortals'),
+  );
+
+  private comprobacion?: AbortController;
+
   ngOnInit(): void {
+    const comprobar = () => void this.comprobarAcceso();
+    comprobar();
+    const reloj = globalThis.setInterval(() => {
+      if (this.fileSystem.accesoImmortals() && !document.hidden) comprobar();
+    }, 30000);
+    globalThis.addEventListener('focus', comprobar);
+    globalThis.addEventListener('pageshow', comprobar);
+    this.destroyRef.onDestroy(() => {
+      this.comprobacion?.abort();
+      globalThis.clearInterval(reloj);
+      globalThis.removeEventListener('focus', comprobar);
+      globalThis.removeEventListener('pageshow', comprobar);
+    });
     this.fileSystem.registerExperienceDocuments(
       this.portfolio().experiences.map((experiencia) => experiencia.id),
     );
@@ -331,7 +353,7 @@ export class Escritorio implements OnInit, AfterViewInit {
       typeof applicationOrId === 'string'
         ? MAPA_APLICACIONES.get(applicationOrId)
         : applicationOrId;
-    if (!aplicacion) {
+    if (!aplicacion || (aplicacion.id === 'immortals' && !this.fileSystem.accesoImmortals())) {
       return;
     }
 
@@ -358,6 +380,33 @@ export class Escritorio implements OnInit, AfterViewInit {
     }
 
     this.windowManager.abrir(aplicacion, this.bounds());
+  }
+
+  private async comprobarAcceso(): Promise<void> {
+    this.comprobacion?.abort();
+    const peticion = new AbortController();
+    this.comprobacion = peticion;
+    try {
+      const respuesta = await fetch('/immortals/session', {
+        cache: 'no-store',
+        credentials: 'same-origin',
+        redirect: 'error',
+        signal: peticion.signal,
+      });
+      if (!peticion.signal.aborted) {
+        this.actualizarAcceso(respuesta.status === 204 && respuesta.headers.get('X-DRP-Private') === 'active');
+      }
+    } catch {
+      if (!peticion.signal.aborted) this.actualizarAcceso(false);
+    }
+  }
+
+  actualizarAcceso(permitido: boolean): void {
+    this.comprobacion?.abort();
+    if (permitido === this.fileSystem.accesoImmortals()) return;
+    this.fileSystem.accesoImmortals.set(permitido);
+    if (!permitido) this.closeWindow('immortals');
+    this.measureWorkspace();
   }
 
   toggleStartMenu(): void {

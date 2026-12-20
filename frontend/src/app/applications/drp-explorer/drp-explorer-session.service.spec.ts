@@ -5,6 +5,20 @@ describe('DrpExplorerSessionService', () => {
 
   beforeEach(() => servicio = new SesionExplorador());
 
+  it('resuelve el alias privado sin crear un destino web externo', () => {
+    for (const valor of ['www.immortals.com', 'HTTPS://IMMORTALS.COM/', 'https://www.immortals.com/a?b']) {
+      expect(servicio.navigate(valor)).toBe('immortals');
+      expect(servicio.current().kind).toBe('home');
+      expect(servicio.history()).toHaveLength(1);
+      expect(servicio.current().externalUrl).toBeUndefined();
+      expect(servicio.current().embedUrl).toBeUndefined();
+    }
+    servicio.navigate('https://www.immortals.com.example.org');
+    expect(servicio.current().kind).toBe('web');
+    servicio.navigate('https://usuario@www.immortals.com');
+    expect(servicio.current().kind).toBe('error');
+  });
+
   it('keeps a session history with back, forward, home and reload', () => {
     servicio.navigate('example.com');
     servicio.navigate('example.org');
